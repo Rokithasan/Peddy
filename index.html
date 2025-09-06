@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Peddy</title>
+
+    <!-- Font Awesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/4.7.0/css/font-awesome.min.css">
+
+    <!-- Tailwind CSS + DaisyUI -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://cdn.jsdelivr.net/npm/daisyui@5" rel="stylesheet" type="text/css" />
+
+    <style>
+        .active {
+            background-color: rgba(81, 177, 145, 0.3);
+            border-radius: 50px;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+    </style>
+</head>
+
+<body class="bg-gray-50">
+
+    <!-- Header Section -->
+    <header>
+        <nav class="bg-base-100 shadow-sm px-4 md:px-20">
+            <div class="flex justify-between items-center py-3">
+                <div class="flex items-center gap-2">
+                    <img class="w-8" src="asset/logo.webp" alt="Logo">
+                    <h2 class="font-bold text-xl">Peddy</h2>
+                </div>
+                <ul class="hidden lg:flex gap-4 text-gray-700 font-medium">
+                    <li><a href="#" class="hover:text-teal-700">Home</a></li>
+                    <li><a href="#" class="hover:text-teal-700">Shop</a></li>
+                    <li><a href="#" class="hover:text-teal-700">Contact</a></li>
+                </ul>
+                <div class="flex items-center gap-4">
+                    <i class="fa fa-user-o text-gray-700 text-lg"></i>
+                    <button class="lg:hidden text-gray-700" id="mobileMenuBtn">
+                        <i class="fa fa-bars"></i>
+                    </button>
+                </div>
+            </div>
+            <!-- Mobile Menu -->
+            <ul id="mobileMenu" class="hidden flex-col gap-2 px-4 pb-4 lg:hidden">
+                <li><a href="#" class="block py-2 hover:text-teal-700">Home</a></li>
+                <li><a href="#" class="block py-2 hover:text-teal-700">Shop</a></li>
+                <li><a href="#" class="block py-2 hover:text-teal-700">Contact</a></li>
+            </ul>
+        </nav>
+    </header>
+
+    <!-- Container -->
+    <div class="container mx-auto px-4">
+
+        <!-- Banner Section -->
+        <section class="banner text-center py-10 px-2 md:px-10 bg-white rounded-xl shadow my-6">
+            <h3 class="mb-3 text-lg md:text-xl">Bringing Families Together ❤️‍🔥</h3>
+            <h1 class="font-bold text-3xl md:text-4xl mb-3">Your Path to Adoption <br> Starts Here</h1>
+            <p class="text-sm md:text-base mb-5">
+                It is a long established fact that a reader will be distracted by the readable content of a page.
+            </p>
+            <button id="viewMoreBtn"
+                class="w-full sm:w-auto px-4 py-2 md:px-6 md:py-3 rounded-md bg-teal-700 text-white mb-6 hover:bg-teal-600 transition">
+                View More
+            </button>
+            <div class="flex justify-center mt-5">
+                <img src="asset/pet.webp" class="w-64 md:w-96" alt="Pet">
+            </div>
+            <hr class="w-16 h-1 mx-auto my-4 bg-pink-100 border-0 rounded dark:bg-pink-700">
+        </section>
+
+        <!-- Adoption Section -->
+        <section class="adoptionMain py-6 px-2 md:px-10">
+            <div class="text-center mb-6">
+                <h1 class="text-2xl font-bold mb-2">Adopt Your Best Friend</h1>
+                <p class="text-sm md:text-base text-gray-600">
+                    It is a long established fact that a reader will be distracted by the readable content of a page.
+                </p>
+            </div>
+
+            <!-- Animal Category -->
+            <div id="category-container" class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 gap-3 mb-6"></div>
+
+            <!-- Best Deal Section -->
+            <div class="flex flex-col sm:flex-row justify-between items-center mb-6 gap-2">
+                <h3 class="text-lg font-bold text-black">Best Deal For You</h3>
+                <button id="sort-price-btn"
+                    class="w-full sm:w-auto px-4 py-2 md:px-6 md:py-3 rounded-md bg-teal-700 text-white mb-6 hover:bg-teal-600 transition">
+                    Sort by Price
+                </button>
+            </div>
+
+            <div class="grid grid-cols-1 md:grid-cols-4 gap-5">
+                <!-- Pet List Section -->
+                <section
+                    class="md:col-span-3 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-5 overflow-y-auto h-[80vh] snap-y snap-mandatory"
+                    id="pet-container">
+                </section>
+
+                <!-- Favorite Pet Section -->
+                <section class="md:col-span-1 shadow rounded-xl p-4">
+                    <div id="favourite-pet-grid" class="grid grid-cols-2 gap-3">
+                        <!-- Favorite pets go here -->
+                    </div>
+                </section>
+            </div>
+        </section>
+    </div>
+
+    <!-- Pet Details Modal -->
+    <div id="petModal" class="fixed inset-0 bg-black bg-opacity-40 flex items-center justify-center hidden z-50 p-4">
+        <div class="bg-white rounded-xl shadow-lg w-full max-w-md p-6 relative">
+            <button id="closeModal"
+                class="absolute top-2 right-2 text-gray-500 hover:text-red-500 text-2xl">&times;</button>
+            <div id="modalContent"></div>
+        </div>
+    </div>
+
+    <!-- Loader -->
+    <div id="loader" class="fixed inset-0 flex items-center justify-center bg-white z-50 hidden">
+        <div class="w-16 h-16 border-4 border-teal-700 border-t-transparent rounded-full animate-spin"></div>
+    </div>
+
+    <!-- Footer Section -->
+    <footer class="footer sm:footer-horizontal bg-neutral text-neutral-content p-4 mt-10">
+        <div class="grid-flow-col items-center">
+            <p>&copy; <span id="year"></span> - All rights reserved @ROKIT HASAN</p>
+        </div>
+        <nav class="grid-flow-col gap-4 md:place-self-center md:justify-self-end">
+            <a href="#"><i class="fa fa-twitter"></i></a>
+            <a href="#"><i class="fa fa-youtube"></i></a>
+            <a href="#"><i class="fa fa-facebook"></i></a>
+        </nav>
+    </footer>
+
+
+    <!-- Scripts -->
+    <script src="script/index.js"></script>
+
+    <script>
+        // Scroll to Adoption Section
+        document.getElementById('viewMoreBtn').addEventListener('click', function () {
+            const navbarHeight = document.querySelector('nav').offsetHeight;
+            const adoptionSection = document.querySelector('.adoptionMain');
+            const sectionPosition = adoptionSection.getBoundingClientRect().top + window.pageYOffset - navbarHeight;
+            window.scrollTo({ top: sectionPosition, behavior: 'smooth' });
+        });
+
+        // Mobile Menu Toggle
+        const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+        const mobileMenu = document.getElementById('mobileMenu');
+        mobileMenuBtn.addEventListener('click', () => {
+            mobileMenu.classList.toggle('hidden');
+        });
+
+        // Footer Year
+        document.getElementById('year').textContent = new Date().getFullYear();
+    </script>
+</body>
+
+</html>
